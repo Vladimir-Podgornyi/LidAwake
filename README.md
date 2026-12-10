@@ -12,6 +12,16 @@
   <a href="https://www.producthunt.com/products/lidawake?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-lidawake" target="_blank" rel="noopener noreferrer"><img alt="LidAwake - Close your MacBook. Your Mac keeps working | Product Hunt" width="250" height="54" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1318804&amp;theme=light&amp;t=1795339173448"></a>
 </p>
 
+## The code here and the app in Releases
+
+The code in this repository is the free version of LidAwake, 1.2.1. It is frozen: it gets no new features and is no longer released. From 1.4.0, [Releases](https://github.com/Vladimir-Podgornyi/LidAwake/releases) hold LidAwake with the Pro modes, which turn on with a license key. Without a key that app works like the free version, with these differences:
+
+- Without a key, Sleep when idle also waits while a program writes a large file to disk, so a large download or video export keeps the Mac awake.
+- When you enter a key, the app sends it to Polar (`api.polar.sh`) once to activate it for this Mac, and once more if you release the Mac. Without a key nothing is sent there.
+- The app is built from closed code, not from the code here.
+
+If you want an app built only from the open code, build it yourself as described in [Build from source](#build-from-source).
+
 <p align="center">
   <img src="docs/images/demo.gif" width="360" alt="Animation in dark mode with the Amber accent: Keep Screen On and then Run with Lid Closed are selected, the settings are expanded, protections and Sleep when idle are switched on and off, and the settings are collapsed">
 </p>
@@ -153,14 +163,16 @@ It prints `auto-logout=` followed by the delay in seconds, or `auto-logout=off`.
 
 ## LidAwake Pro
 
-LidAwake stays free and open source. LidAwake Pro is a paid, ready-to-install build for everyday use with four more features:
+The code here stays free and open source. From 1.4.0 the app in Releases has the Pro features, which turn on with a license key:
 
 - **Movie on a TV.** Close the lid and the movie keeps playing on a TV or monitor, by cable or AirPlay; LidAwake brings the player back to the external display by itself.
 - **Waits for downloads.** With Sleep when idle on, the Mac stays awake while a large file downloads and sleeps when the download is done.
 - **Waits for video exports.** With Sleep when idle on, the Mac stays awake while a video renders and sleeps when the export is done.
 - **In a Bag.** One switch for a closed Mac in a bag: it stops at the first sign of heat, at 40% battery and after the time you set (1 to 4 hours), and these protections can't be weakened.
+- **Stay Online.** The screen stays on, and Teams, Slack and Discord keep showing you as online for 1 to 4 hours.
+- **Bag Guard.** In Off, puts the Mac back to sleep when something keeps it awake with the lid closed on battery.
 
-It is sold at [erstgebaut.de/lidawake](https://erstgebaut.de/lidawake/).
+The key is sold at [erstgebaut.de/lidawake](https://erstgebaut.de/lidawake/).
 
 ## Install
 
@@ -183,7 +195,7 @@ The first time you choose Run with Lid Closed, LidAwake registers its helper and
 Requirements:
 
 - macOS 13 or later.
-- A Mac with Apple silicon. The app does not run on Intel Macs.
+- A Mac with Apple silicon. For Intel Macs there is a test build in a pre-release on the [Releases](https://github.com/Vladimir-Podgornyi/LidAwake/releases) page; an official Intel build will come later.
 
 LidAwake is developed and tested on a MacBook Air (M1) with macOS 26. Version 1.1.0 was also checked on macOS 13.6 in a virtual machine: the app starts and Run with Lid Closed turns on with the helper. Closing the lid cannot be tested in a virtual machine, and macOS 14 and 15 have not been tested. The Glass appearance is available only on macOS 26 and later.
 
